@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaibhav Singh</title>
+<meta name="description" content="Vaibhav Singh: ML engineer working on speech and language AI for Indian languages, computer vision, and LLM fine-tuning and RAG.">
+<meta property="og:title" content="Vaibhav Singh">
+<meta property="og:description" content="Speech and language AI, computer vision, LLM fine-tuning and RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf9; --surface:#ffffff; --text:#1c1917; --muted:#57534e; --faint:#a8a29e;
+  --border:#e7e5e4; --accent:#c2410c; --accent-soft:#fff1e8; --chip:#f5f5f4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c0a09; --surface:#171412; --text:#f5f5f4; --muted:#a8a29e; --faint:#78716c;
+    --border:#292524; --accent:#fb923c; --accent-soft:#2a1709; --chip:#1f1b18;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c0a09; --surface:#171412; --text:#f5f5f4; --muted:#a8a29e; --faint:#78716c;
+  --border:#292524; --accent:#fb923c; --accent-soft:#2a1709; --chip:#1f1b18;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav .brand{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+nav .links{display:flex;gap:18px;align-items:center;font-size:14px}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--text)}
+#theme{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}
+
+header{padding:88px 0 56px}
+.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.04em;margin-bottom:16px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.08;letter-spacing:-.03em;font-weight:700;max-width:14ch}
+.lede{margin-top:20px;font-size:18px;color:var(--muted);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);background:var(--surface)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn:hover{border-color:var(--faint)}
+
+section{padding:56px 0;border-top:1px solid var(--border)}
+h2{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:24px}
+
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.focus div{padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.focus h3{font-size:16px;margin-bottom:6px}
+.focus p{font-size:14px;color:var(--muted)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:500 13px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--faint);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.card h3{font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.card .yr{font-size:12px;color:var(--faint);flex-shrink:0}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.metric{display:inline-block;margin-top:12px;font-size:12px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.card .links{display:flex;gap:14px;margin-top:16px;font-size:13px;font-weight:500}
+.card .links a{text-decoration:none;color:var(--text)}
+.card .links a:hover{color:var(--accent)}
+.card.feat{grid-column:span 1}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:32px 0 48px;color:var(--faint);font-size:13px;border-top:1px solid var(--border)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:560px){
+  nav .links a.hide-sm{display:none}
+  header{padding:56px 0 40px}
+  .lede{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#">vvishus</a>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a class="hide-sm" href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+    <button id="theme" aria-label="Toggle colour theme">◐</button>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow mono">VAIBHAV SINGH · UTTAR PRADESH, INDIA</p>
+    <h1>I train models and ship the pipelines around them.</h1>
+    <p class="lede">ML engineer working on speech recognition, speech synthesis and machine translation for Indian languages, text-prompted segmentation, and LLM fine-tuning and RAG. I measure against baselines and write up what failed as well as what worked.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See projects</a>
+      <a class="btn" href="https://github.com/VVISHUS">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/vaibhav-singh-bb6490207">LinkedIn</a>
+      <a class="btn" href="mailto:vvishus1717@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Focus</h2>
+    <div class="focus">
+      <div><h3>Speech &amp; language</h3><p>ASR, TTS and machine translation for Indian languages, including fine-tuning IndicTrans2 for English → Marathi.</p></div>
+      <div><h3>Computer vision</h3><p>Segmentation models: a fine-tuned CLIPSeg for drywall QA and an attention U-Net for dental images.</p></div>
+      <div><h3>LLM systems</h3><p>LoRA / QLoRA fine-tuning, multimodal RAG with citations, and multi-model apps with failover.</p></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="stack">
+      <span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>PEFT · LoRA · QLoRA</span><span>Unsloth · TRL</span>
+      <span>CLIPSeg · U-Net</span><span>ChromaDB</span><span>Gemini · Claude · OpenAI APIs</span><span>FastAPI</span>
+      <span>Streamlit</span><span>React</span><span>SQLite</span><span>Weights &amp; Biases</span><span>C / C++</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="lede" style="margin:0 0 20px">Open to ML engineering roles and collaborations. Email is the fastest way to reach me.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:vvishus1717@gmail.com">vvishus1717@gmail.com</a>
+      <a class="btn" href="https://github.com/VVISHUS">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/vaibhav-singh-bb6490207">LinkedIn</a>
+      <a class="btn" href="https://leetcode.com/VVISHUS/">LeetCode</a>
+      <a class="btn" href="https://twitter.com/VVISHUS">X / Twitter</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="y"></span> Vaibhav Singh</span>
+  <span>Earlier site: <a href="https://main--vvishus.netlify.app/">vvishus.netlify.app</a></span>
+</div></footer>
+
+<script>
+const GH = "https://github.com/VVISHUS/";
+const projects = [
+  {repo:"ORIGIN_Prompted_Segmentation", title:"Prompted segmentation for drywall QA", yr:2026, cat:"Vision",
+   desc:"A fine-tuned CLIPSeg model that returns a mask for “segment crack” or “segment taping area”. Includes a full report with error analysis and failed experiments.",
+   metric:"mIoU 0.612 vs 0.244 zero-shot", tags:["CLIPSeg","PyTorch","Dice / Focal loss"]},
+  {repo:"AI_4_bharat_MT_FT", title:"IndicTrans2 English → Marathi fine-tuning", yr:2026, cat:"Speech & NLP",
+   desc:"LoRA fine-tuning of the 200M distilled IndicTrans2 model on Samanantar, with tokenizer probes, smoke tests and evaluation on FLORES-200 and in-domain data.",
+   metric:"FLORES-200 evaluated", tags:["IndicTrans2","LoRA","Hugging Face"]},
+  {repo:"Smart_Data_Sol_RAG", title:"RAG over a financial filing", yr:2026, cat:"LLM",
+   desc:"Q&A over Apple's 10-Q that covers text, tables and figures, and answers with page citations. Comes with a CLI, a Streamlit UI and a fixed 20-question evaluation.",
+   metric:"19 / 20 on eval set", tags:["RAG","Gemini","pdfplumber","Streamlit"]},
+  {repo:"Teeth-segmentation-whitening-training_inference-pipeline", title:"Teeth segmentation & whitening", yr:2025, cat:"Vision",
+   desc:"A compact attention U-Net segments teeth, then adaptive whitening is applied in LAB colour space. The pipeline runs end to end from raw image to result.",
+   metric:"76 MB vs 200 MB+ U-Nets", tags:["Attention U-Net","LAB colour space","PyTorch"]},
+  {repo:"hiring-assistant-chatbot", title:"HiringAgent: AI technical interviewer", yr:2025, cat:"LLM",
+   desc:"Generates screening questions from a job description and candidate profile, runs a multi-phase interview and evaluates the answers.",
+   metric:"Dual-LLM failover", tags:["Gemini","Hyperbolic","Streamlit"]},
+  {repo:"Knowledge_Graph_Visualizer", title:"Knowledge graph generator", yr:2025, cat:"LLM",
+   desc:"Turns PDF, DOCX, PPT or plain text into an interactive, physics-based knowledge graph, with custom entity types and CSV export.",
+   tags:["LLM extraction","PyVis","Streamlit"]},
+  {repo:"AI_Decomposer_DND_TODO_App", title:"LLM task decomposer", yr:2025, cat:"Full-stack", live:"https://ai-decomposer-dnd-todo-app.vercel.app",
+   desc:"Breaks a goal into subtasks with an LLM and lays them out on a drag-and-drop Kanban board. Works with Gemini, OpenAI, Claude or Hyperbolic.",
+   metric:"Live on Vercel", tags:["React","FastAPI","dnd-kit"]},
+  {repo:"Datetime-Conversion-Fine-tuning-llama-3.2-3B-Instruct-", title:"Natural-language datetime → JSON", yr:2025, cat:"LLM",
+   desc:"Fine-tunes Llama 3.2 3B Instruct to turn phrases like “next Friday evening” into ISO 8601 start/end JSON.",
+   tags:["Llama 3.2","Unsloth","QLoRA"]},
+  {repo:"Trade_Signal_RT", title:"Algo-trading signal system", yr:2025, cat:"ML",
+   desc:"Computes 30+ technical indicators and runs a Random Forest validated with time-series cross-validation, plus backtesting, scheduling and export to Google Sheets.",
+   tags:["scikit-learn","pandas","Google Sheets API"]},
+  {repo:"hotel_booking_RAG_QnA", title:"Hotel booking analytics RAG", yr:2025, cat:"LLM",
+   desc:"Natural-language queries over booking data, combining SQLite analytics, a ChromaDB semantic index and a local LLaMA2 with Gemini as fallback.",
+   tags:["ChromaDB","SQLite","FastAPI"]},
+  {repo:"LLAMA-PEFT-fine-tuning", title:"Llama 3 LoRA SFT", yr:2025, cat:"LLM",
+   desc:"A self-study pipeline for 4-bit loading, LoRA and supervised fine-tuning with TRL's SFTTrainer on FineTome-100k.",
+   tags:["Unsloth","TRL","LoRA"]},
+  {repo:"Bank_fraud_detection_DS", title:"Transaction fraud detection", yr:2025, cat:"ML",
+   desc:"An XGBoost model on imbalanced transaction data, with a written analysis of the precision–recall trade-off.",
+   metric:"96.7% recall", tags:["XGBoost","pandas"]},
+  {repo:"basic-torch-training-pipelne", title:"Hand-gesture classifier", yr:2025, cat:"Vision",
+   desc:"A PyTorch training pipeline that compares ResNet-18 and MobileNet-V2 on accuracy and inference time.",
+   tags:["PyTorch","ResNet","MobileNet"]},
+  {repo:"AID-for-SPEECH-and-HEARING-impaired", title:"Speech & text → Indian Sign Language", yr:2024, cat:"Accessibility",
+   desc:"Real-time speech and text translation into ISL animation, built on the CWASA SiGML player. I worked on the NLP and the Flask front end.",
+   tags:["spaCy","NLTK","Flask"]},
+  {repo:"BCI_games", title:"BCI-controlled games", yr:2024, cat:"Accessibility",
+   desc:"Games controlled with head movements and facial gestures through an Emotiv EPOC+ headset, for players with limited use of their arms and hands.",
+   tags:["Emotiv EPOC+","Python"]},
+  {repo:"CL_SRV_Passbook", title:"Bank client–server in C", yr:2023, cat:"Systems",
+   desc:"Simulates communication between a bank server and its clients over raw sockets in C.",
+   tags:["C","Sockets","Linux"]},
+  {repo:"PROJ_1_Atomic_C", title:"Periodic table lookup", yr:2023, cat:"Systems",
+   desc:"My first college project. Looks up an element's properties by atomic number, mass, name or symbol.",
+   tags:["C"]},
+];
+
+const cats = ["All", ...new Set(projects.map(p => p.cat))];
+const filters = document.querySelector(".filters");
+const grid = document.getElementById("grid");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(cat){
+  grid.innerHTML = projects.filter(p => cat === "All" || p.cat === cat).map(p => `
+    <article class="card">
+      <div class="top"><h3>${esc(p.title)}</h3><span class="yr mono">${p.yr}</span></div>
+      <p>${esc(p.desc)}</p>
+      ${p.metric ? `<span class="metric mono">${esc(p.metric)}</span>` : ""}
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="links">
+        <a href="${GH + p.repo}">Code →</a>
+        ${p.live ? `<a href="${p.live}">Live demo →</a>` : ""}
+      </div>
+    </article>`).join("");
+  filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+}
+filters.innerHTML = cats.map(c => `<button data-cat="${c}">${c}</button>`).join("");
+filters.addEventListener("click", e => { if (e.target.dataset.cat) render(e.target.dataset.cat); });
+render("All");
+
+document.getElementById("y").textContent = new Date().getFullYear();
+
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
