@@ -122,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="focus">
       <div><h3>Speech &amp; language</h3><p>ASR, TTS and machine translation for Indian languages, including fine-tuning IndicTrans2 for English → Marathi.</p></div>
       <div><h3>Computer vision</h3><p>Segmentation models: a fine-tuned CLIPSeg for drywall QA and an attention U-Net for dental images.</p></div>
-      <div><h3>LLM systems</h3><p>LoRA / QLoRA fine-tuning, multimodal RAG with citations, and multi-model apps with failover.</p></div>
+      <div><h3>LLM systems</h3><p>LoRA / QLoRA fine-tuning, multimodal RAG with citations, and agentic apps like Momentum, a macOS task tracker.</p></div>
     </div>
   </section>
 
@@ -137,7 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div class="stack">
       <span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>PEFT · LoRA · QLoRA</span><span>Unsloth · TRL</span>
       <span>CLIPSeg · U-Net</span><span>ChromaDB</span><span>Gemini · Claude · OpenAI APIs</span><span>FastAPI</span>
-      <span>Streamlit</span><span>React</span><span>SQLite</span><span>Weights &amp; Biases</span><span>C / C++</span>
+      <span>Streamlit</span><span>React</span><span>SQLite</span><span>Weights &amp; Biases</span><span>Swift / SwiftUI</span><span>C / C++</span>
     </div>
   </section>
 
@@ -163,6 +163,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <script>
 const GH = "https://github.com/VVISHUS/";
 const projects = [
+  {repo:"Momentum", title:"Momentum: meeting notes → tasks", yr:2026, cat:"Apps",
+   desc:"A native macOS app. Paste minutes or a transcript, or drop in whiteboard photos, and a Gemini agent creates and updates tasks, splits ownership between people and records who is blocked on whom. You review every change before it is saved, and can email a person their tasks.",
+   metric:"Latest build", tags:["Swift","SwiftUI","Gemini agent","Multimodal"]},
   {repo:"ORIGIN_Prompted_Segmentation", title:"Prompted segmentation for drywall QA", yr:2026, cat:"Vision",
    desc:"A fine-tuned CLIPSeg model that returns a mask for “segment crack” or “segment taping area”. Includes a full report with error analysis and failed experiments.",
    metric:"mIoU 0.612 vs 0.244 zero-shot", tags:["CLIPSeg","PyTorch","Dice / Focal loss"]},
